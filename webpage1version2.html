@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal cards</title>
+    <style>
+      /* Shared: use the card's own color variable */
+.section-card {
+  border-radius:2px;
+  background-color: khaki;
+  border-top: 8px solid var(--card-color);
+}
+
+.section-card h3 {
+  color: var(--card-dark);
+}
+
+.section-card .card-link {
+  background-color: var(--card-color);
+}
+
+.section-card .card-link:hover {
+  background-color: var(--card-dark);
+}
+
+/* Each section defines its own colors */
+.mammals {
+  --card-color: #e76f51;
+  --card-light: #fdeee9;
+  --card-dark: #9c3d26;
+}
+
+.birds {
+  --card-color: #2a9de8;
+  --card-light: #e6f4fd;
+  --card-dark: #14618f;
+}
+
+.reptiles {
+  --card-color: #2d9d5b;
+  --card-light: #e6f6ec;
+  --card-dark: #1b6138;
+}
+      
+        .section-title {
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #1b4332;
+  margin-top: 40px;
+  
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+}
+
+.section-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+
+}
+
+.section-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.section-card h3 {
+  margin-top: 0;
+}
+.section-card {
+  max-width: none;
+}
+    </style>
+</head>
+<body>
+  <h1>The Kingdom of Animals</h1>
+  <img style="width: 300px;height: 200px; border-radius:50px;"
+    src="https://st5.depositphotos.com/1018728/67997/i/450/depositphotos_679970732-stock-photo-group-wildlife-animals-jungle-together.jpg"
+    alt="Animals">
+
+  <div class="animal-card">
+    <h2>What are animals?</h2>
+    <p>
+      Biologically speaking, an <strong>animal</strong> is a multicellular living organism
+      that feeds on other organisms. The scientific study of animals is called zoology.
+    </p>
+
+    <h3>Key Characteristics</h3>
+    <ul>
+      <li><strong>Multicellularity:</strong> No rigid cell walls like plants have.</li>
+      <li><strong>Nutrition:</strong> Heterotrophic (must consume organic matter for energy).</li>
+      <li><strong>Movement & Senses:</strong> Active locomotion and a nervous system.</li>
+      <li><strong>Humans:</strong> Biologically classified as mammals within the animal kingdom.</li>
+    </ul>
+
+
+  </div>
+  <style>
+    .animal-card {
+      max-width: 450px;
+      background-color: white;
+      border: 1px solid whitesmoke;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #333333;
+      line-height: 1.5;
+    }
+
+    .animal-card h2 {
+      margin-top: 0;
+      color: #1b4332;
+      /* Dark green heading matching the topic */
+      font-size: 1.5rem;
+    }
+
+    .animal-card h3 {
+      font-size: 1.1rem;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      color: #2d6a4f;
+    }
+    </style>
+
+    <h2 class="section-title">Explore the Animal Sections</h2>
+
+<div class="card-grid">
+
+  <div class="animal-card section-card">
+    <h3>Mammals</h3>
+    <p>Warm-blooded animals that feed their young with milk.</p>
+    <a class="card-link" href="mammals.html">Explore Mammals</a>
+  </div>
+
+  <div class="animal-card section-card">
+    <h3>Birds</h3>
+    <p>Feathered animals that lay eggs, and most of them can fly.</p>
+    <a class="card-link" href="birds.html">Explore Birds</a>
+  </div>
+
+  <div class="animal-card section-card">
+    <h3>Reptiles</h3>
+    <p>Cold-blooded animals with scaly skin, like snakes and lizards.</p>
+    <a class="card-link" href="reptiles.html">Explore Reptiles</a>
+  </div>
+  <div class="animal-card section-card">
+    <h3>Fishes</h3>
+    <p>Cold-blooded animals with Scales. Fishes live in the water.</p>
+    <a class="card-link" href="fish.html">Explore Fishes</a>
+  </div>
+</div>
+</body>
+</html>

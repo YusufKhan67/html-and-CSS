@@ -1,131 +1,365 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doctor's Appointment</title>
-
+    <title>ProFlow - Produktivitäts Command Center</title>
     <style>
+        /* === CSS VARIABLEN & DESIGN SYSTEM === */
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-input: #0f172a;
+            --accent-primary: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-success: #10b981;
+            --accent-warning: #f59e0b;
+            --accent-danger: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f4f8;
-            margin: 30px;
-        }
-
-        h1 {
-            color: #2563a6;
-            text-align: center;
-        }
-
-        p {
-            text-align: center;
-            color: #555;
-        }
-
-        form {
-            background-color: white;
-            max-width: 500px;
-            margin: auto;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
             padding: 20px;
-            border-radius: 10px;
+            min-height: 100vh;
         }
 
-        fieldset {
-            border: 1px solid #ccc;
-            border-radius: 8px;
+        /* === HEADER & UHRZEIT === */
+        header {
+            max-width: 1200px;
+            margin: 0 auto 25px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-card);
+            padding: 20px 30px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .brand h1 {
+            font-size: 1.6rem;
+            background: linear-gradient(90deg, #3b82f6, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .clock-widget {
+            text-align: right;
+        }
+
+        #live-time {
+            font-size: 1.8rem;
+            font-weight: bold;
+            font-variant-numeric: tabular-nums;
+        }
+
+        #live-date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* === HAUPT-GRID LAYOUT === */
+        .dashboard-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-header h2 {
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* === STATISTIK LEISTE === */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: var(--bg-input);
             padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-box .number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-primary);
+        }
+
+        .stat-box .label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* === AUFGABEN-EINGABE & LISTE === */
+        .task-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"], select {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: var(--accent-primary);
+        }
+
+        input[type="text"] {
+            flex: 1;
+        }
+
+        button {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background: var(--accent-hover);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
             margin-bottom: 15px;
         }
 
-        legend {
-            color: #2563a6;
-            font-weight: bold;
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 6px 14px;
+            font-size: 0.85rem;
         }
 
-        input[type="text"],
-        input[type="password"],
-        input[type="date"],
-        select,
-        textarea {
-            width: 95%;
-            padding: 8px;
-            margin-top: 5px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-
-        input[type="submit"] {
-            background-color: #2563a6;
+        .filter-btn.active {
+            background: var(--accent-primary);
             color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
+            border-color: var(--accent-primary);
         }
 
-        input[type="submit"]:hover {
-            background-color: #174675;
+        #task-list {
+            list-style: none;
+            max-height: 380px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-input);
+            padding: 14px 16px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-primary);
+            transition: all 0.2s;
+        }
+
+        .task-item.prio-high { border-left-color: var(--accent-danger); }
+        .task-item.prio-medium { border-left-color: var(--accent-warning); }
+        .task-item.prio-low { border-left-color: var(--accent-success); }
+
+        .task-item.completed {
+            opacity: 0.5;
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+        }
+
+        .task-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--text-muted);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .task-item.completed .custom-checkbox {
+            background: var(--accent-success);
+            border-color: var(--accent-success);
+        }
+
+        .delete-btn {
+            background: transparent;
+            color: var(--text-muted);
+            padding: 5px 10px;
+            font-size: 1.1rem;
+        }
+
+        .delete-btn:hover {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--accent-danger);
+        }
+
+        /* === RECHTE SPALTE: FOKUS-TIMER & NOTIZEN === */
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .timer-display {
+            font-size: 4rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 15px 0;
+            font-variant-numeric: tabular-nums;
+            color: var(--accent-success);
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-warning { background: var(--accent-warning); color: #000; }
+        .btn-warning:hover { background: #d97706; }
+        .btn-secondary { background: var(--border-color); }
+        .btn-secondary:hover { background: #475569; }
+
+        textarea#quick-notes {
+            width: 100%;
+            height: 180px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            padding: 15px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea#quick-notes:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .save-status {
+            font-size: 0.8rem;
+            color: var(--accent-success);
+            text-align: right;
+            margin-top: 8px;
+            opacity: 0;
+            transition: opacity 0.3s;
         }
     </style>
 </head>
-
 <body>
 
-    <h1>My Doctor's Appointment</h1>
-    <p>Fill in the form below to book your appointment</p>
-    <hr>
+    <!-- KOPFZEILE -->
+    <header>
+        <div class="brand">
+            <h1>ProFlow Command Center</h1>
+            <p>Dein persönliches Produktivitäts-Dashboard</p>
+        </div>
+        <div class="clock-widget">
+            <div id="live-time">00:00:00</div>
+            <div id="live-date">Lade Datum...</div>
+        </div>
+    </header>
 
-    <form>
+    <!-- HAUPTBEREICH -->
+    <main class="dashboard-grid">
+        
+        <!-- LINKE SPALTE: AUFGABEN MANAGER -->
+        <section class="card">
+            <div class="card-header">
+                <h2>Aufgaben-Manager</h2>
+                <button class="btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="clearCompleted()">Erledigte löschen</button>
+            </div>
 
-        <fieldset>
-            <legend>Personal Details</legend>
-
-            <label>Your Name</label><br>
-            <input type="text" id="name" placeholder="Enter your full name"><br><br>
-
-            <label>Patient ID</label><br>
-            <input type="password" id="pid" placeholder="Your secret ID"><br><br>
-
-            <label>Date of Birth</label><br>
-            <input type="date" id="dob"><br>
-        </fieldset>
-
-        <fieldset>
-            <legend>Your Visit</legend>
-
-            <label>Select a Doctor</label><br>
-            <select id="doctor">
-                <option value="">--Select a Doctor--</option>
-                <option value="dr-ray">Dr. Ray - General</option>
-                <option value="dr-yusuf">Dr. Yusuf - Heart</option>
-                <option value="dr-sam">Dr. Sam - Eyes</option>
-            </select><br><br>
-
-            <label>Why are you visiting?</label><br>
-            <input type="radio" name="reason" value="fever"> Fever<br>
-            <input type="radio" name="reason" value="cold"> Cold<br>
-            <input type="radio" name="reason" value="checkup"> Checkup<br>
-            <input type="radio" name="reason" value="tooth"> Tooth Pain<br><br>
-
-            <label>Any notes for the Doctor?</label><br>
-            <textarea id="notes" rows="3" cols="35"
-            placeholder="e.g. I have had a sore throat for 2 days."></textarea>
-        </fieldset>
-
-        <fieldset>
-            <legend>Preferred Visit Day</legend>
-
-            <input type="checkbox" value="mon"> Monday<br>
-            <input type="checkbox" value="wed"> Wednesday<br>
-            <input type="checkbox" value="fri"> Friday<br>
-        </fieldset>
-
-        <br>
-
-        <input type="submit" value="Book my Appointment">
-
-    </form>
-
-</body>
-</html>
+            <!-- Live-Statistiken -->
+            <div class="stats-bar">
+                <div class="stat-box">
