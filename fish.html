@@ -5,9 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fishes</title>
     <style>
+        body {
+            background-color: aquamarine;
+        }
         .animal-card {
       max-width: 450px;
-      background-color: lightcyan;
+      background-color: rgb(164, 221, 221);
       border: 1px solid lightgray;
       border-radius: 12px;
       padding: 24px;
@@ -16,66 +19,303 @@
       color: #333333;
       line-height: 1.5;
     }
+    /* ---------- Farben & Schrift ---------- */
+:root {
+  --wasser-hell: #dff0f3;   /* Riff */
+  --wasser-mittel: #2c7a8c; /* Freiwasser */
+  --wasser-tief: #071e2b;   /* Tiefsee */
+  --tinte: #0a2a35;
+  --koralle: #ff6a3d;       /* Akzent, wie ein Clownfisch */
+  --licht: #f4fbfc;
+
+  --font-titel: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-text: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--tinte);
+  background: var(--wasser-tief);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-titel);
+  line-height: 1.1;
+  margin: 0;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  padding: 6rem 1.5rem 9rem;
+  background: var(--wasser-hell);
+  text-align: left;
+}
+
+.hero h1 {
+  font-size: clamp(4rem, 16vw, 11rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hero__lead {
+  max-width: 34rem;
+  margin: 1.5rem auto 2rem;
+  font-size: 1.35rem;
+}
+
+.hero > * { position: relative; z-index: 1; }
+.hero h1, .hero__lead, .button { margin-left: max(1.5rem, calc((100% - 1100px) / 2)); }
+
+.hero__wave {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 70px;
+  fill: var(--wasser-hell);
+  z-index: 0;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  background: var(--koralle);
+  color: #fff;
+  font-family: var(--font-titel);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.button:hover { background: #e5532a; transform: translateY(-2px); }
+
+/* ---------- Zonen: Hintergrund wird mit der Tiefe dunkler ---------- */
+.zone {
+  padding: 5rem 1.5rem;
+}
+.zone > * {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.zone--riff  { background: var(--wasser-hell); color: var(--tinte); }
+.zone--frei  { background: linear-gradient(var(--wasser-hell), var(--wasser-mittel) 25%); color: var(--licht); padding-top: 8rem; }
+.zone--tief  { background: linear-gradient(var(--wasser-mittel), var(--wasser-tief) 30%); color: var(--licht); padding-top: 8rem; }
+
+.zone__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.zone__head h2 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800; }
+.zone__depth {
+  margin: 0;
+  font-family: var(--font-titel);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--koralle);
+}
+.zone__head p:last-child { grid-column: 1 / -1; margin: 0; max-width: 36rem; }
+
+/* ---------- Karten ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  padding: 1.75rem;
+  background: var(--licht);
+  color: var(--tinte);
+  border-radius: 1.25rem 1.25rem 1.25rem 0.25rem;
+  border-left: 6px solid var(--koralle);
+}
+
+.card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.6rem; }
+.card p { margin: 0 0 1.2rem; }
+
+.card dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 1rem;
+  margin: 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(10, 42, 53, 0.2);
+  font-size: 0.95rem;
+}
+.card dt { font-weight: 600; }
+.card dd { margin: 0; }
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: #8fb4c0;
+  background: var(--wasser-tief);
+}
+
+/* ---------- Barrierefreiheit ---------- */
+a:focus-visible, .button:focus-visible {
+  outline: 3px solid var(--koralle);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button { transition: none; }
+}
     </style>
 </head>
 <body>
-    <h1 style="color: aqua;">What are Fishes?</h1>
-    <p>A <strong>Fish</strong> is an aquatic, gill-bearing vertebrate <strong style="background-color: bisque;">animal</strong>
+    <h1 style="color: navy">What are Fishes?</h1>
+    <p style="background-color: lightskyblue; border-radius: 5px;">A <strong>Fish</strong> is an aquatic, gill-bearing vertebrate <strong style="background-color: bisque; border-radius: 4px;">animal</strong>
      with a cranium and typically fins for movement and stability in water. With roughly 33,000 to 34,000 known species, fish live in both freshwater and saltwater environments worldwide</p>
     
         
         <div class="animal-card">
         
-<h3>Anatomy:</h3>
+<h3 style="font-size: large;">Anatomy:</h3>
 <h4>Fins:</h4> 
 <ul>
     <li style="font-size: 17px;">Dorsal fin,</li>
     <li style="font-size: 17px;">Pelvic fins,</li>
     <li style="font-size: 17px;">Pectoral fins,</li>
-    
-</ul> pectoral fins, pelvic fins, anal fin, and caudal (tail) fin. They are used for steering, braking, and propulsion.
-Skin and scales: The scales protect the body, and a layer of mucus on top protects against pathogens and reduces water resistance.
-Skeleton: Bony fish have a bone skeleton; cartilaginous fish (sharks, rays) have a cartilage skeleton.
-Swim bladder: In many bony fish, a gas-filled organ used to regulate buoyancy.
-Senses
-Lateral line organ: Detects currents and pressure changes, even in the dark.
-Sight, smell, taste: Highly developed in many species. Catfish, for example, taste with their barbels and partly with their whole body.
-Hearing: Through the inner ear, in some species amplified by the swim bladder.
-Special abilities: Sharks and rays sense electric fields, and some fish generate them (e.g., the electric eel).
-Respiration and Circulation
-Fish breathe with gills, which filter oxygen from the water.
-The heart has only one atrium and one ventricle, and the circulation is single-loop.
-Some species (lungfish, labyrinth fish such as the Siamese fighting fish) can also breathe air.
-Body Temperature
-Most fish are cold-blooded (ectothermic).
-Exceptions: Tuna and some sharks can partially raise their body temperature.
-Diet
-Predatory fish: Pike, perch, shark
-Peaceful (non-predatory) fish: Carp, bream, roach
-Plankton feeders: Herring, whale shark
-Omnivores, as well as scavengers and parasites (e.g., lampreys)
-Reproduction
-Mostly eggs (spawn), fertilized in the water. Many species lay thousands to millions of eggs.
-Live-bearing fish: Guppies, many sharks.
-Parental care: Seahorses (the male carries the eggs), mouthbrooders.
-Migratory fish: Salmon travel upstream to spawn, eels travel to the sea (Sargasso Sea).
-Habitats
-Freshwater (rivers, lakes, ponds), saltwater (oceans, coral reefs, deep sea), and brackish water.
-Deep-sea dwellers often have light-producing organs and unusual shapes (e.g., the anglerfish).
-Classification (rough)
-Jawless fish: Lampreys, hagfish
-Cartilaginous fish: Sharks, rays, chimaeras
-Bony fish: Over 95% of species and by far the largest group, e.g., ray-finned fish (trout, tuna) and lobe-finned fish (coelacanths, lungfish)
-Numbers and Records
-There are about 35,000 known species, more than all other vertebrate groups combined.
-Largest fish: Whale shark (up to about 12 m and more)
-Smallest fish: e.g., Paedocypris progenetica (about 8 mm)
-Fastest fish: Sailfish and swordfish (speeds around 100 km/h are cited, though the figures are disputed)
-Importance to Humans
-Food: Fishing and aquaculture
-Hobby: Angling, aquarium keeping
-Ecology: Part of food webs, indicators of water quality
-Threats: Overfishing, pollution, climate change, habitat loss</p>
+    <li style="font-size: 17px;">Anal fin,</li>
+    <li style="font-size: 17px;">Caudal <mark style=" background-color: rgb(13, 210, 210); border-radius: 4px;">(tail)</mark>  fin.</li>
+</ul> 
+
+ <p class="desc">Fins are used for steering, braking, and propulsion.</p><br>
+ <h4>Skin and scales:</h4><p>The scales protect the body, and a layer of mucus on top protects against pathogens and reduces water resistance.</p> 
+
+
         </div>
+        
+  <title>Fish – from the shore to the deep sea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <h1>Fish</h1>
+    <p class="hero__lead">Over 35,000 species live in the water. The deeper you dive, the stranger they get.</p>
+    <a class="button" href="#reef">Dive in</a>
+    <svg class="hero__wave" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,40 C150,80 300,0 450,30 C600,60 750,10 900,35 C1050,60 1120,20 1200,40 L1200,80 L0,80 Z"/>
+    </svg>
+  </header>
+
+  <main>
+
+    <section class="zone zone--reef" id="reef">
+      <div class="zone__head">
+        <h2 style="color: coral;">Reef</h2>
+        <p class="zone__depth" style="color:cornsilk;">0 – 30 m</p>
+        <p style="color: coral;">Warm, bright and full of hiding places. This is where most of the action is.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Clownfish</h3>
+          <p>Lives among the tentacles of an anemone, whose stinging cells can't harm it.</p>
+          <dl>
+            <dt>Length</dt><dd>up to 11 cm</dd>
+            <dt>Home</dt><dd>Indo-Pacific</dd>
+          </dl>
+        </article>
+        <article class="card">
+          <h3>Palette Surgeonfish</h3>
+          <p>Carries a scalpel-like spine at the base of its tail and uses it to defend its territory.</p>
+          <dl>
+            <dt>Length</dt><dd>up to 31 cm</dd>
+            <dt>Home</dt><dd>Indo-Pacific</dd>
+          </dl>
+        </article>
+        <article class="card">
+          <h3>Angelfish</h3>
+          <p>Young angelfish look completely different from adults, with other colors and patterns.</p>
+          <dl>
+            <dt>Length</dt><dd>up to 40 cm</dd>
+            <dt>Home</dt><dd>Reefs worldwide</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="zone zone--open" id="open-water">
+      <div class="zone__head">
+        <h2 style="color: #2c7a8c;">Open water</h2>
+        <p class="zone__depth" style="color:cornsilk;">30 – 200 m</p>
+        <p style="color: #2c7a8c;">No hiding places. Anything living here is either fast or huge.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Yellowfin Tuna</h3>
+          <p>Swims almost nonstop and reaches top speeds of around 75 km/h.</p>
+          <dl>
+            <dt>Length</dt><dd>up to 2.4 m</dd>
+            <dt>Home</dt><dd>Tropical seas</dd>
+          </dl>
+        </article>
+        <article class="card">
+          <h3>Ocean Sunfish</h3>
+          <p>The heaviest bony fish in the world. It feeds mostly on jellyfish.</p>
+          <dl>
+            <dt>Length</dt><dd>up to 3 m</dd>
+            <dt>Home</dt><dd>All oceans</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="zone zone--deep" id="deep-sea">
+      <div class="zone__head">
+        <h2 style="color: #2c7a8c;">Deep sea</h2>
+        <p class="zone__depth" style="color:cornsilk;">from 1,000 m</p>
+        <p style="color: #2c7a8c;">Dark, cold and under enormous pressure. The animals make their own light.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Anglerfish</h3>
+          <p>A glowing lure above its mouth attracts prey. Usually only the females grow this large.</p>
+          <dl>
+            <dt>Length</dt><dd>up to 1 m</dd>
+            <dt>Home</dt><dd>Deep sea worldwide</dd>
+          </dl>
+        </article>
+        <article class="card">
+          <h3>Viperfish</h3>
+          <p>Its teeth are so long that it can't fully close its mouth.</p>
+          <dl>
+            <dt>Length</dt><dd>up to 35 cm</dd>
+            <dt>Home</dt><dd>Deep sea worldwide</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>A page about fish.</p><p>By ________</p>
+  </footer>
+
+</body>
+</html>
 </body>
 </html>
