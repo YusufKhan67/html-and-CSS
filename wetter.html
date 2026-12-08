@@ -1,25 +1,128 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wetterbericht</title>
-
-    <style>
-        /* Universal selector: applies basic setting to the full page */
-        * {
-           box-sizing: border-box;
-           font-family: Arial, sans-serif;
-        }
-
-        /* Body background uses colour, image pattern, repeat, position, and attachment */
-        body {
-          background-color: ;
-        }
-        
-    </style>
+  <title>My Weather App Homepage</title>
+ 
+  <style>
+    /* Universal selector: applies basic settings to the full page */
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+ 
+    /* Body background uses colour, image pattern, repeat, position, and attachment */
+    body {
+      background-color: #87ceeb;
+      background-image: radial-gradient(circle, white 2px, transparent 3px);
+      background-size: 40px 40px;
+      background-repeat: repeat;
+      background-position: top center;
+      background-attachment: fixed;
+      color: white;
+      text-align: center;
+    }
+ 
+    h1 {
+      font-size: 36px;
+      color: white;
+    }
+ 
+    .subtitle {
+      font-size: 18px;
+      color: #f0f8ff;
+    }
+ 
+    .weather-card {
+      width: 400px;
+      border: 3px solid white;
+      border-radius: 20px;
+      background-image: linear-gradient(to bottom right, #1e90ff, #87cefa);
+    }
+ 
+    .weather-icon {
+      font-size: 70px;
+      animation: floatCloud 3s infinite alternate;
+    }
+ 
+    #temperature {
+      font-size: 48px;
+      font-weight: bold;
+      color: #fffacd;
+    }
+ 
+    .details {
+      font-size: 18px;
+      color: white;
+    }
+ 
+    .forecast-section {
+      width: 600px;
+      border: 3px solid white;
+      border-radius: 15px;
+      background-image: radial-gradient(circle, white, #add8e6);
+      color: #003366;
+    }
+ 
+    .forecast-title {
+      color: #003366;
+    }
+ 
+    .day {
+      border: 2px solid #4682b4;
+      font-size: 17px;
+      color: #003366;
+    }
+ 
+    /* Group selector: styles both headings together */
+    h2, h3 {
+      color: white;
+    }
+ 
+    /* CSS animation using @keyframes */
+    @keyframes floatCloud {
+      from {
+        transform: translateY(0);
+      }
+ 
+      to {
+        transform: translateY(20px);
+      }
+    }
+  </style>
 </head>
+ 
 <body>
-    
+ 
+  <h1>Mein Wetterbericht</h1>
+ 
+  <p class="subtitle">
+    Schau dir das Wetter von heute an.
+  </p>
+ 
+  <div class="weather-card">
+    <h2>Wetter von heute</h2>
+ 
+    <div class="weather-icon">Bewölkt</div>
+ 
+    <p id="temperature">2°C</p>
+ 
+    <p class="details"> Stadt: Hamburg</p>
+    <p class="details">Condition: Teilweise Bewölkt</p>
+    <p class="details">Niederschlag: </p>
+    <p class="details">Wind: 5 km/h</p>
+  </div>
+ 
+  <h2>Das wars für heute</h2>
+ 
+  <div class="forecast-section">
+    <h3 class="forecast-title">DIE NÄCHSTEN 5 TAGE</h3>
+ 
+    <p class="day">Monday: Sunny - 30°C</p>
+    <p class="day">Tuesday: Cloudy - 27°C</p>
+    <p class="day">Wednesday: Rainy - 24°C</p>
+    <p class="day">Thursday: Windy - 26°C</p>
+    <p class="day">Friday: Stormy - 23°C</p>
+  </div>
+ 
 </body>
 </html>
