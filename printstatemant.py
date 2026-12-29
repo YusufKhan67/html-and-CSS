@@ -16,6 +16,7 @@ print ("Same about france")
 name = input ("Enter your name: ")
 print(f"Welcome {name} !!!!")
 
+
 # clear variable, no space, not starting with a number
 number = 5
 is_raining = True
