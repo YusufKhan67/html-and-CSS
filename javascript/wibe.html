@@ -6,11 +6,46 @@
     <title>Document</title>
 </head>
 <body>
+<!DOCTYPE html>
+<html>
+  <head>
+    <title></title>
+  </head>
+  <body>
     <div class="card">
-        <div id="emoji" class="emoji">🚀</div>
-        <h1 id="mood-title">Ready to Launch</h2>
-        <p id="color-code">#1a1a2e</p>
-        <button onclick="changeVibe()">Switch Vibe ✨</button>
+      <div id="emoji" class="emoji">🚀</div>
+      <h1 id="mood-title">Ready to launch</h1>
+      <p id="color-code">#1a1a2e</p>
+      <button onclick="changeVibe()">Switch Vibe ✨</button>
     </div>
+    <script>
+      const vibes = [
+    { emoji: "⚡", title: "Electric Energy", color: "#ff6b6b" },
+    { emoji: "🌊", title: "Ocean Chill", color: "#0077b6" },
+    { emoji: "👾", title: "Arcade Mode", color: "#7209b7" },
+    { emoji: "🌿", title: "Forest Zen", color: "#2d6a4f" },
+    { emoji: "🔥", title: "Supernova", color: "#e85d04" }
+    ];
+  let currentIndex = 0
+
+  function changeVibe(){
+
+  currentIndex = (currentIndex + 1) % vibes.length;
+  const selected = vibes[currentIndex];
+  
+  document.body.style.backgroundColor = selected.color;
+  document.getElementByld("emoji").innerText = selected.emoji;
+  document.getElementByld("mood-title").innerText = selected.title;
+  document.getElementByld("color-code").innerText = selected.color;
+
+  const emojiBox = document.getElementById("emoji");
+  emojiBox.style.transform = "scale(1.4";
+  setTimeout (() => {
+    emojiBox.style.transform = "scale(1)";
+  }, 200);
+  
+  
+  }
+    </script>
 </body>
 </html>
